@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <!-- Deep ink-wash background: dark warm brown to near-black -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0e0a06;stop-opacity:1"/>
+      <stop offset="45%" style="stop-color:#1a1208;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#0c1009;stop-opacity:1"/>
+    </linearGradient>
+    <!-- Ink wash wash circles -->
+    <radialGradient id="inkWash1" cx="30%" cy="40%" r="45%">
+      <stop offset="0%" style="stop-color:#3d2b0e;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#0e0a06;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="inkWash2" cx="75%" cy="60%" r="40%">
+      <stop offset="0%" style="stop-color:#0d1c0d;stop-opacity:0.45"/>
+      <stop offset="100%" style="stop-color:#0e0a06;stop-opacity:0"/>
+    </radialGradient>
+    <!-- Seal stamp red gradient -->
+    <radialGradient id="sealGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#e03030;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#8b0000;stop-opacity:1"/>
+    </radialGradient>
+    <!-- Bamboo green gradient -->
+    <linearGradient id="bambooGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2e5c2e;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#4a7c3f;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#2e5c2e;stop-opacity:0.8"/>
+    </linearGradient>
+    <!-- Gold ink glow -->
+    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Seal glow -->
+    <filter id="sealGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Paper texture pattern (subtle cross-hatch) -->
+    <pattern id="paperTex" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="8" y2="8" stroke="#c8a04a" stroke-width="0.15" stroke-opacity="0.06"/>
+      <line x1="8" y1="0" x2="0" y2="8" stroke="#c8a04a" stroke-width="0.15" stroke-opacity="0.04"/>
+    </pattern>
+    <!-- vertical column rule pattern for scroll background -->
+    <pattern id="columnRule" width="42" height="600" patternUnits="userSpaceOnUse">
+      <line x1="41" y1="20" x2="41" y2="580" stroke="#c8a04a" stroke-width="0.4" stroke-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1200" height="600" fill="url(#bgGrad)"/>
+  <rect width="1200" height="600" fill="url(#inkWash1)"/>
+  <rect width="1200" height="600" fill="url(#inkWash2)"/>
+  <rect width="1200" height="600" fill="url(#paperTex)"/>
+
+  <!-- ════════════════════════════════════════
+       RIGHT SIDE: Vertical scroll / manuscript panel
+       ════════════════════════════════════════ -->
+  <!-- Scroll background -->
+  <rect x="600" y="60" width="540" height="480" rx="4"
+        fill="#1c1408" fill-opacity="0.7" stroke="#c8a04a" stroke-width="1" stroke-opacity="0.25"/>
+  <!-- Column rules on scroll -->
+  <rect x="600" y="60" width="540" height="480" fill="url(#columnRule)"/>
+
+  <!-- Decorative top border of scroll -->
+  <rect x="600" y="60" width="540" height="6" rx="2" fill="#c8a04a" fill-opacity="0.35"/>
+  <rect x="600" y="534" width="540" height="6" rx="2" fill="#c8a04a" fill-opacity="0.35"/>
+
+  <!-- ── Vertical calligraphy columns (right to left, traditional) ── -->
+  <!-- Column 1 (rightmost): Title characters -->
+  <!-- 曾 -->
+  <text x="1102" y="140" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="58" font-weight="bold" fill="#e8d5a0" filter="url(#goldGlow)"
+        writing-mode="tb" letter-spacing="8" text-anchor="start">曾</text>
+  <!-- 國 -->
+  <text x="1102" y="215" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="58" font-weight="bold" fill="#e8d5a0" filter="url(#goldGlow)"
+        writing-mode="tb" letter-spacing="8" text-anchor="start">國</text>
+  <!-- 藩 -->
+  <text x="1102" y="290" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="58" font-weight="bold" fill="#e8d5a0" filter="url(#goldGlow)"
+        writing-mode="tb" letter-spacing="8" text-anchor="start">藩</text>
+
+  <!-- Column 2: Virtue column -->
+  <text x="1058" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">立德立功立言</text>
+  <text x="1058" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">三不朽之志業</text>
+
+  <!-- Column 3: Self-cultivation -->
+  <text x="1016" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">慎獨戒驕戒惰</text>
+  <text x="1016" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">修身之要</text>
+
+  <!-- Column 4: perseverance -->
+  <text x="974" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">愈挫愈奮勤勉</text>
+  <text x="974" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">堅忍之道</text>
+
+  <!-- Column 5: practical wisdom -->
+  <text x="932" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">知人善任用賢</text>
+  <text x="932" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">治軍之本</text>
+
+  <!-- Column 6: family / letter writing -->
+  <text x="890" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">家書傳道齊家</text>
+  <text x="890" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">家訓之要</text>
+
+  <!-- Column 7: self-reflection -->
+  <text x="848" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="22" fill="#c8a04a" writing-mode="tb" letter-spacing="6" text-anchor="start" opacity="0.9">日課反省日記</text>
+  <text x="848" y="240" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="15" fill="#888066" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.7">自省之功</text>
+
+  <!-- Column 8 (leftmost of scroll): dates / context -->
+  <text x="806" y="100" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="14" fill="#666655" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.65">清道光二十年進士</text>
+  <text x="806" y="260" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="14" fill="#666655" writing-mode="tb" letter-spacing="4" text-anchor="start" opacity="0.65">湘軍統帥兩廣總督</text>
+
+  <!-- Red seal stamp (bottom-right of scroll) -->
+  <rect x="1050" y="430" width="70" height="70" rx="3" fill="url(#sealGrad)" filter="url(#sealGlow)" opacity="0.88"/>
+  <!-- Inner seal border -->
+  <rect x="1055" y="435" width="60" height="60" rx="2" fill="none" stroke="#ff9999" stroke-width="1" stroke-opacity="0.4"/>
+  <!-- Seal characters (white on red) -->
+  <text x="1085" y="462" font-family="'Noto Serif SC', serif" font-size="15" fill="#fff0f0"
+        text-anchor="middle" font-weight="bold">滌</text>
+  <text x="1085" y="482" font-family="'Noto Serif SC', serif" font-size="15" fill="#fff0f0"
+        text-anchor="middle" font-weight="bold">生</text>
+  <text x="1085" y="502" font-family="'Noto Serif SC', serif" font-size="12" fill="#ffcccc"
+        text-anchor="middle">印</text>
+
+  <!-- ════════════════════════════════════════
+       LEFT SIDE: Hero title section
+       ════════════════════════════════════════ -->
+
+  <!-- Bamboo stalks (decorative, far left) -->
+  <!-- Stalk 1 -->
+  <rect x="52" y="80" width="12" height="470" rx="6" fill="url(#bambooGrad)" opacity="0.35"/>
+  <line x1="52" y1="180" x2="64" y2="180" stroke="#4a7c3f" stroke-width="1.5" stroke-opacity="0.5"/>
+  <line x1="52" y1="280" x2="64" y2="280" stroke="#4a7c3f" stroke-width="1.5" stroke-opacity="0.5"/>
+  <line x1="52" y1="380" x2="64" y2="380" stroke="#4a7c3f" stroke-width="1.5" stroke-opacity="0.5"/>
+  <!-- Stalk 2 -->
+  <rect x="34" y="120" width="10" height="420" rx="5" fill="url(#bambooGrad)" opacity="0.22"/>
+  <line x1="34" y1="220" x2="44" y2="220" stroke="#4a7c3f" stroke-width="1" stroke-opacity="0.35"/>
+  <line x1="34" y1="340" x2="44" y2="340" stroke="#4a7c3f" stroke-width="1" stroke-opacity="0.35"/>
+  <!-- Stalk 3 -->
+  <rect x="70" y="150" width="8" height="390" rx="4" fill="url(#bambooGrad)" opacity="0.18"/>
+  <!-- Bamboo leaves (top of stalk 1) -->
+  <path d="M58,80 Q80,50 110,70" fill="none" stroke="#4a7c3f" stroke-width="2.5" stroke-opacity="0.5"/>
+  <path d="M58,80 Q40,40 70,60" fill="none" stroke="#4a7c3f" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M52,100 Q30,65 55,80" fill="none" stroke="#4a7c3f" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Gold vertical accent bar -->
+  <rect x="100" y="110" width="3" height="350" rx="1.5" fill="#c8a04a" opacity="0.6"/>
+
+  <!-- Main name -->
+  <text x="118" y="195" font-family="'Noto Serif SC', 'STKaiti', KaiTi, serif"
+        font-size="80" font-weight="bold" fill="#e8d5a0" filter="url(#goldGlow)" letter-spacing="10">曾國藩</text>
+
+  <!-- Romanization -->
+  <text x="120" y="228" font-family="Georgia, serif" font-size="18" fill="#c8a04a"
+        letter-spacing="8" opacity="0.85">Zeng Guofan</text>
+
+  <!-- Dates -->
+  <text x="120" y="255" font-family="Georgia, serif" font-size="13" fill="#666655"
+        letter-spacing="3">1811 – 1872</text>
+
+  <!-- Horizontal divider -->
+  <line x1="118" y1="272" x2="500" y2="272" stroke="#c8a04a" stroke-width="0.8" stroke-opacity="0.4"/>
+
+  <!-- Subtitle -->
+  <text x="120" y="302" font-family="'Noto Serif SC', Georgia, serif" font-size="16"
+        fill="#bbaa88" letter-spacing="2">晚清重臣　修身齊家治國</text>
+
+  <!-- Theme bullets -->
+  <line x1="118" y1="340" x2="125" y2="340" stroke="#c8a04a" stroke-width="2" stroke-opacity="0.8"/>
+  <text x="136" y="345" font-family="'Noto Serif SC', Georgia, serif" font-size="15"
+        fill="#ccbbaa">慎獨：獨處時仍嚴於律己</text>
+
+  <line x1="118" y1="375" x2="125" y2="375" stroke="#c8a04a" stroke-width="2" stroke-opacity="0.8"/>
+  <text x="136" y="380" font-family="'Noto Serif SC', Georgia, serif" font-size="15"
+        fill="#ccbbaa">堅忍：愈挫愈奮，鈍感磨礪</text>
+
+  <line x1="118" y1="410" x2="125" y2="410" stroke="#c8a04a" stroke-width="2" stroke-opacity="0.8"/>
+  <text x="136" y="415" font-family="'Noto Serif SC', Georgia, serif" font-size="15"
+        fill="#ccbbaa">知人：識別人才，授權用賢</text>
+
+  <line x1="118" y1="445" x2="125" y2="445" stroke="#c8a04a" stroke-width="2" stroke-opacity="0.8"/>
+  <text x="136" y="450" font-family="'Noto Serif SC', Georgia, serif" font-size="15"
+        fill="#ccbbaa">日課：每日反省，持續精進</text>
+
+  <!-- Quotation -->
+  <rect x="118" y="468" width="450" height="52" rx="5" fill="#ffffff" fill-opacity="0.03"
+        stroke="#c8a04a" stroke-width="0.8" stroke-opacity="0.3"/>
+  <text x="134" y="488" font-family="'Noto Serif SC', KaiTi, serif" font-size="13"
+        fill="#c8a04a" font-style="italic" opacity="0.85">「天下事知得十分，不如行得七分。」</text>
+  <text x="134" y="508" font-family="Georgia, serif" font-size="11"
+        fill="#666655" font-style="italic">— 曾國藩家書</text>
+
+  <!-- Subtle bottom border -->
+  <line x1="80" y1="545" x2="1120" y2="545" stroke="#c8a04a" stroke-width="0.5" stroke-opacity="0.18"/>
+</svg>

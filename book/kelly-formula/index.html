@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>凯利公式｜先别输光，才能赢得久</title>
+  <style>
+    :root {
+  --bg: #0b1020;
+  --panel: rgba(255,255,255,.06);
+  --panel-strong: rgba(255,255,255,.11);
+  --text: #f4f7fb;
+  --muted: rgba(244,247,251,.72);
+  --line: rgba(255,255,255,.12);
+  --accent: #76a9ff;
+  --accent-2: #ffba6b;
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(118,169,255,.18), transparent 30%),
+    radial-gradient(circle at 85% 15%, rgba(255,186,107,.14), transparent 28%),
+    linear-gradient(180deg, #09101f, #0b1020 28%, #10192f 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px, calc(100% - 32px)); margin:0 auto}
+.nav{position:sticky;top:0;backdrop-filter:blur(16px);background:rgba(8,12,24,.58);border-bottom:1px solid var(--line);z-index:9}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#9e7bff);box-shadow:var(--shadow)}
+.nav-links{display:flex;gap:12px;flex-wrap:wrap}
+.pill{padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+.hero{padding:56px 0 24px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:28px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+h1{margin:.35em 0 .18em;font-size:clamp(36px,5vw,68px);line-height:1.02}
+.lead{font-size:clamp(16px,1.9vw,20px);color:var(--muted);max-width:62ch}
+.hero-card{border:1px solid var(--line);background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+.hero-card img{width:100%;display:block;border-radius:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px}
+.section{padding:28px 0}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));padding:20px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 10px}
+.card p{margin:0;color:var(--muted)}
+.stat{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.stat b{font-size:34px;line-height:1}
+.stat span{color:var(--muted);font-size:13px}
+.rule{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rule h4{margin:0 0 8px;font-size:15px}
+.rule p{margin:0;color:var(--muted);font-size:14px}
+.timeline{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.step .num{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#07101f;font-weight:800;font-size:20px}
+.step h4{margin:3px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.footer{padding:28px 0 60px;color:var(--muted);font-size:14px}
+.note-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.note{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.note b{display:block;margin-bottom:6px}
+.note span{color:var(--muted);font-size:13px}
+.quote{font-size:22px;line-height:1.5;letter-spacing:.02em}
+.accent-line{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent),transparent)}
+@media (max-width: 900px){
+  .hero-grid,.grid-2,.grid-3,.note-grid{grid-template-columns:1fr}
+  h1{font-size:clamp(34px,9vw,54px)}
+  .nav-inner{align-items:flex-start;flex-direction:column}
+}
+    :root{--bg:#07111f;--accent:#78b5ff;--accent-2:#ffd166;}
+    body{
+      background:
+        radial-gradient(circle at 20% 10%, rgba(120,181,255,.18), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(255,209,102,.13), transparent 20%),
+        linear-gradient(180deg,#07111f 0%,#081522 40%,#0d1b2a 100%);
+    }
+    .hero-card{background:linear-gradient(180deg, rgba(12,22,38,.9), rgba(12,22,38,.62));}
+    .card,.step,.rule,.note{background:rgba(10,19,35,.78)}
+    .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+    .meta > div{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+    .meta b{display:block;font-size:20px;margin-bottom:6px}
+    .formula{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;font-size:clamp(22px,4vw,42px);letter-spacing:.02em;line-height:1.15;margin:14px 0 0}
+    .formula small{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+    .bars{display:grid;gap:10px;margin-top:16px}
+    .bar{display:grid;grid-template-columns:160px 1fr 58px;gap:12px;align-items:center}
+    .bar .track{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+    .bar .fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#78b5ff,#ffd166)}
+    .bar span{color:var(--muted);font-size:14px}
+    .risk{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
+    .risk .mini{padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+    .mini ul{margin:0;padding-left:18px;color:var(--muted)}
+    .mini li{margin:8px 0}
+    @media (max-width:900px){.meta,.risk{grid-template-columns:1fr}.bar{grid-template-columns:1fr}.bar strong{display:none}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand"><span class="badge">K</span><span>凯利公式</span></div>
+      <nav class="nav-links">
+        <a class="pill" href="../">首页</a>
+        <a class="pill" href="../zeng-guofan/">曾国藩</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Risk management · compounding · survival</div>
+          <h1>先别输光，才能在牌桌上赢得更久。</h1>
+          <p class="lead">凯利公式的重点不是“赚最多”，而是“在波动里活下来”。仓位太大，单次错误就会把未来机会一并抹掉；仓位合适，复利才有发挥空间。</p>
+          <div class="formula">f* = (bp − q) / b<small>f* 是建议下注比例；p 是胜率，q 是失败概率，b 是赔率。</small></div>
+          <div class="meta">
+            <div><b>仓位</b><span>用比例控制，而不是凭感觉梭哈</span></div>
+            <div><b>波动</b><span>越不确定，越要小仓位</span></div>
+            <div><b>复利</b><span>长期收益来自持续参与</span></div>
+          </div>
+        </div>
+        <div class="hero-card"><img src="hero.svg" alt="Kelly formula hero illustration" /></div>
+      </div>
+    </section>
+
+    <section class="section grid grid-3">
+      <div class="card"><h3>1. 不是猜方向，是控风险</h3><p>即使你对，也可能因为仓位过大而被一次回撤打出局。凯利先管“活下来”。</p></div>
+      <div class="card"><h3>2. 真正的敌人是过度自信</h3><p>很多失败不是判断错，而是把“可能性”误当成“确定性”。</p></div>
+      <div class="card"><h3>3. 分数凯利更实用</h3><p>现实世界存在噪音、滑点、黑天鹅，通常不会满凯利下注。</p></div>
+    </section>
+
+    <section class="section risk">
+      <div class="card">
+        <h2>仓位曲线示意</h2>
+        <p>同样的胜率下，仓位越大，净值曲线越陡，但崩塌风险也更大。</p>
+        <div class="bars">
+          <div class="bar"><span>10% 仓位</span><div class="track"><div class="fill" style="width:28%"></div></div><strong>稳</strong></div>
+          <div class="bar"><span>25% 仓位</span><div class="track"><div class="fill" style="width:50%"></div></div><strong>中</strong></div>
+          <div class="bar"><span>50% 仓位</span><div class="track"><div class="fill" style="width:74%"></div></div><strong>高</strong></div>
+          <div class="bar"><span>100% 仓位</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>险</strong></div>
+        </div>
+      </div>
+      <div class="mini">
+        <h3>四个动作</h3>
+        <ul>
+          <li>先估算优势，再决定下注。</li>
+          <li>把不确定性打折，不满仓。</li>
+          <li>遇到连续亏损，主动降仓。</li>
+          <li>把目标从“这一次赚最多”改成“长期留在场上”。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card">
+        <h2>你真正要记住的句子</h2>
+        <p class="quote">“真正的赢家，不是赚最多的人，而是永远有下一次机会的人。”</p>
+      </div>
+      <div class="card">
+        <h2>适合什么场景</h2>
+        <p>投资、广告投放、创业下注、任何有胜率和赔率的决策。只要有不确定性，凯利思路就能用。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Kelly formula page · responsive HTML · HTML Anything style</footer>
+</body>
+</html>
