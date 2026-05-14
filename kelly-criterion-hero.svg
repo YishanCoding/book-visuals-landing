@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <!-- Background gradient: deep navy to dark teal -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e27;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0d2137;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a2a2a;stop-opacity:1" />
+    </linearGradient>
+    <!-- Gold glow for the curve -->
+    <linearGradient id="curveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8860a;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#f5c842;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe066;stop-opacity:0.8" />
+    </linearGradient>
+    <!-- Area fill under curve -->
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5c842;stop-opacity:0.18" />
+      <stop offset="100%" style="stop-color:#f5c842;stop-opacity:0.01" />
+    </linearGradient>
+    <!-- Red zone gradient (overbetting) -->
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e05252;stop-opacity:0.22" />
+      <stop offset="100%" style="stop-color:#e05252;stop-opacity:0.02" />
+    </linearGradient>
+    <!-- Glow filter for peak dot -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Subtle grid pattern -->
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bgGrad)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+
+  <!-- Subtle radial glow at peak -->
+  <radialGradient id="peakGlow" cx="52%" cy="38%" r="35%">
+    <stop offset="0%" style="stop-color:#f5c842;stop-opacity:0.12"/>
+    <stop offset="100%" style="stop-color:#f5c842;stop-opacity:0"/>
+  </radialGradient>
+  <rect width="1200" height="600" fill="url(#peakGlow)"/>
+
+  <!-- ── CHART AREA (right side) ── -->
+  <!-- Axes -->
+  <!-- X axis -->
+  <line x1="580" y1="490" x2="1100" y2="490" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.3"/>
+  <!-- Y axis -->
+  <line x1="580" y1="120" x2="580" y2="490" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Axis labels -->
+  <text x="840" y="525" font-family="Georgia, serif" font-size="14" fill="#aaaaaa" text-anchor="middle">投注比例 f</text>
+  <text x="548" y="300" font-family="Georgia, serif" font-size="14" fill="#aaaaaa" text-anchor="middle" transform="rotate(-90, 548, 300)">对数期望增长率 G(f)</text>
+
+  <!-- X axis ticks -->
+  <line x1="700" y1="490" x2="700" y2="496" stroke="#aaaaaa" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="700" y="510" font-family="monospace" font-size="11" fill="#888888" text-anchor="middle">0.25</text>
+  <line x1="820" y1="490" x2="820" y2="496" stroke="#aaaaaa" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="820" y="510" font-family="monospace" font-size="11" fill="#888888" text-anchor="middle">0.50</text>
+  <line x1="940" y1="490" x2="940" y2="496" stroke="#aaaaaa" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="940" y="510" font-family="monospace" font-size="11" fill="#888888" text-anchor="middle">0.75</text>
+  <line x1="1060" y1="490" x2="1060" y2="496" stroke="#aaaaaa" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="1060" y="510" font-family="monospace" font-size="11" fill="#888888" text-anchor="middle">1.00</text>
+
+  <!-- Kelly optimal vertical dashed line at f* ≈ 0.40 (x=868) -->
+  <line x1="868" y1="150" x2="868" y2="490" stroke="#f5c842" stroke-width="1.5" stroke-dasharray="6,4" stroke-opacity="0.6"/>
+
+  <!-- Area under curve (optimal zone) -->
+  <path d="M580,490 C620,488 650,460 700,390 C730,345 760,295 820,228 C850,200 868,190 868,190 C886,200 910,220 940,270 C970,320 1000,390 1040,450 C1060,470 1080,485 1100,490 Z"
+        fill="url(#areaGrad)"/>
+
+  <!-- Red zone (overbetting, right of f*) -->
+  <path d="M868,190 C886,200 910,220 940,270 C970,320 1000,390 1040,450 C1060,470 1080,485 1100,490 L1100,490 L868,490 Z"
+        fill="url(#redGrad)"/>
+
+  <!-- Main Kelly curve: G(f) = p·ln(1+f) + q·ln(1-f), peak at f*=0.4 -->
+  <path d="M580,490 C610,488 640,472 670,445 C700,415 730,370 760,320 C790,272 820,228 840,208 C854,196 862,191 868,190 C874,191 882,196 896,208 C916,228 940,265 965,305 C990,345 1015,395 1045,440 C1065,462 1082,480 1100,490"
+        fill="none" stroke="url(#curveGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Peak dot with glow -->
+  <circle cx="868" cy="190" r="10" fill="#f5c842" filter="url(#glow)" opacity="0.9"/>
+  <circle cx="868" cy="190" r="5" fill="#ffffff"/>
+
+  <!-- f* label -->
+  <text x="868" y="175" font-family="Georgia, serif" font-size="13" fill="#f5c842" text-anchor="middle" font-style="italic">f* = 最优比例</text>
+
+  <!-- Fractional Kelly annotation -->
+  <rect x="590" y="200" width="130" height="44" rx="6" fill="#1a2a1a" stroke="#4caf50" stroke-width="1" stroke-opacity="0.7"/>
+  <text x="655" y="218" font-family="Georgia, serif" font-size="11" fill="#81c784" text-anchor="middle">½ Kelly</text>
+  <text x="655" y="234" font-family="Georgia, serif" font-size="10" fill="#aaaaaa" text-anchor="middle">保守·稳健区间</text>
+
+  <!-- Overbetting annotation -->
+  <rect x="960" y="200" width="120" height="44" rx="6" fill="#2a1a1a" stroke="#e05252" stroke-width="1" stroke-opacity="0.7"/>
+  <text x="1020" y="218" font-family="Georgia, serif" font-size="11" fill="#ef9a9a" text-anchor="middle">过度投注</text>
+  <text x="1020" y="234" font-family="Georgia, serif" font-size="10" fill="#aaaaaa" text-anchor="middle">破产风险上升</text>
+
+  <!-- ── LEFT SIDE: Title & Text ── -->
+  <!-- Decorative vertical bar -->
+  <rect x="80" y="120" width="4" height="320" rx="2" fill="#f5c842" opacity="0.8"/>
+
+  <!-- Main title -->
+  <text x="110" y="165" font-family="Georgia, 'Noto Serif SC', serif" font-size="52" font-weight="bold" fill="#ffffff" letter-spacing="2">凯利公式</text>
+  <text x="110" y="205" font-family="Georgia, serif" font-size="20" fill="#f5c842" letter-spacing="6" opacity="0.9">Kelly Criterion</text>
+
+  <!-- Formula display -->
+  <rect x="110" y="230" width="380" height="60" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#f5c842" stroke-width="1" stroke-opacity="0.4"/>
+  <text x="300" y="255" font-family="monospace" font-size="16" fill="#f5c842" text-anchor="middle" opacity="0.9">f* = (bp − q) / b</text>
+  <text x="300" y="278" font-family="monospace" font-size="11" fill="#888888" text-anchor="middle">b=赔率  p=胜率  q=败率</text>
+
+  <!-- Theme bullets -->
+  <circle cx="122" cy="322" r="4" fill="#f5c842" opacity="0.8"/>
+  <text x="138" y="327" font-family="'Noto Serif SC', Georgia, serif" font-size="15" fill="#dddddd">对数财富的长期最大化</text>
+
+  <circle cx="122" cy="358" r="4" fill="#f5c842" opacity="0.8"/>
+  <text x="138" y="363" font-family="'Noto Serif SC', Georgia, serif" font-size="15" fill="#dddddd">增长与安全的动态平衡</text>
+
+  <circle cx="122" cy="394" r="4" fill="#f5c842" opacity="0.8"/>
+  <text x="138" y="399" font-family="'Noto Serif SC', Georgia, serif" font-size="15" fill="#dddddd">分数凯利：以波动换稳健</text>
+
+  <circle cx="122" cy="430" r="4" fill="#e05252" opacity="0.8"/>
+  <text x="138" y="435" font-family="'Noto Serif SC', Georgia, serif" font-size="15" fill="#dddddd">过度投注必然导致破产</text>
+
+  <!-- Bottom tagline -->
+  <text x="110" y="490" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#666666" letter-spacing="1">在不确定性中寻找最优下注比例</text>
+
+  <!-- Subtle bottom border line -->
+  <line x1="80" y1="540" x2="1120" y2="540" stroke="#f5c842" stroke-width="0.5" stroke-opacity="0.2"/>
+</svg>
